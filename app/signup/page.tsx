@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
 import Link from 'next/link';
 import { AuthFooter } from '@/components/familia/AuthFooter';
@@ -10,6 +11,7 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Field';
 
 export default function SignupPage() {
+  const router = useRouter();
   const supabase = createClient();
 
   const [email, setEmail] = useState('');
@@ -35,7 +37,7 @@ export default function SignupPage() {
 
     setLoading(true);
 
-    const { error: signUpError } = await supabase.auth.signUp({
+    const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -47,6 +49,15 @@ export default function SignupPage() {
 
     if (signUpError) {
       setError(signUpError.message);
+      return;
+    }
+
+    // Sin confirmación de correo (prueba con dirigentes), Supabase devuelve
+    // la sesión ya iniciada: se entra directo. Con confirmación activa no hay
+    // sesión y se muestra "Revisa tu correo", como antes.
+    if (data.session) {
+      router.push('/dashboard');
+      router.refresh();
       return;
     }
 
