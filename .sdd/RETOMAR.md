@@ -1,17 +1,51 @@
 # Dónde quedamos
 
-**Última actualización:** 2026-12-01, 20:25
-**Rama de trabajo:** `mauricio_dev` — `main` no se toca
-**Siguiente acción:** plan de promoción (A7 de la 002) sobre `web-platform-g1`
-— paso destructivo, requiere aprobación de Mauricio. Antes de liberar a las
-familias, prueba de aceptación con los dirigentes del grupo, idealmente en un
-despliegue de vista previa de Vercel.
+**Última actualización:** 2026-12-02, 01:20
+**Rama de trabajo:** `mauricio_dev` (`bcb13d0`, con push) — `main` no se toca
+**Siguiente acción:** spec nueva **"¿Olvidaste tu contraseña?"** (recuperación
+por correo). Después, merge de `mauricio_dev` a `main` (requiere OK de
+Mauricio) y prueba interna con los dirigentes.
 
 Este archivo se actualiza al dejar el proyecto, no al empezar.
 
 > **Al retomar, revisar la rama primero.** GitHub Desktop abre el repo en la
 > última rama seleccionada y el 2026-11-20 el checkout apareció en `main`, que
 > no tiene nada del trabajo nuevo (ni baseline, ni `config.toml`, ni scripts).
+
+## 2026-12-01 — Promoción interna (plan de la 002, fases 1 y 2)
+
+Detalle completo en `.sdd/specs/002-baseline-limpio/plan.md`.
+
+- **Decisiones:** la prueba con dirigentes corre en producción, con limpieza
+  antes de abrir a familias. Confirmación de correo **desactivada** para la
+  prueba; SMTP con Resend queda para el lanzamiento, con el dominio
+  `gruposcout1losintrepidos.com` (subdominio `inscripciones.`).
+- **Producción reconstruida:** schema viejo borrado, baseline aplicado e
+  idéntico a local (8 huellas md5). Migraciones en producción y en el repo:
+  `20261202034626_baseline`, `20261202043247_revoke_trigger_functions`.
+- **Respaldo previo:** `respaldos/prod-2026-12-02.json` (fuera de git).
+- **Admin:** `mauriciorivas00@gmail.com`. Contraseña cambiada con
+  `scripts/cambiar-password.mjs`.
+- **Vista previa validada por Mauricio:** registro sin confirmación, ficha
+  `PRUEBA_` y aprobación. En producción: 4 cuentas, 1 ficha aprobada, 2
+  eventos de auditoría.
+- **Supabase Auth:** Email provider activado, *Confirm email* apagado,
+  Site URL = `https://web-platform-inscripcionesg1.vercel.app`.
+- Mensajes de Supabase Auth traducidos (`lib/authErrors.ts`).
+
+### Pendiente antes del merge a `main`
+
+1. **"¿Olvidaste tu contraseña?"** — falta por completo (pantalla para pedir
+   el enlace y para poner la contraseña nueva). Spec nueva.
+
+### Pendiente antes de abrir a familias
+
+- Limpiar fichas `PRUEBA_` y las que marquen los dirigentes.
+- SMTP propio con Resend en el dominio nuevo; reactivar *Confirm email*.
+- `[PENDIENTE-1]` UNIQUE(dui) global (bloquea reinscripción de adultos en 2028).
+- Vercel: 13 variables sobrantes de una integración de Supabase anterior
+  (`POSTGRES_*`, `SUPABASE_JWT_SECRET`…); `RESEND_FROM_EMAIL` no definida.
+- Protección de contraseñas filtradas en Supabase Auth (aviso del linter).
 
 ## Cerrado el 2026-11-24 — spec 005 (rediseño UX/UI)
 
