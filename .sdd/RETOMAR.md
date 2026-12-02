@@ -191,7 +191,7 @@ migración, nunca por el editor SQL. Es la regla cuya ausencia causó este probl
 | Paso | Quién |
 |---|---|
 | Extraer schema completo de producción (74 + 110 columnas, constraints, índices, triggers, RLS) | Claude, vía MCP de Supabase |
-| Escribir `0000_baseline.sql` con los defectos de arriba corregidos | Claude |
+| Escribir `20261202034626_baseline.sql` con los defectos de arriba corregidos | Claude |
 | `supabase init` · `supabase start` · `db reset` | Mauricio — requiere Docker Desktop |
 | Verificar equivalencia y correr la app contra local | Los dos |
 

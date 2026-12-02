@@ -108,3 +108,46 @@ Datos: 1 inscripción de prueba, 1 ficha de adulto, 0 de beneficiarios,
   (`READY`) que apunta a la base de producción con el schema viejo. Está
   protegido y no se usa.
 
+
+## Fase 2 — ejecutada el 2026-12-01 (aprobada por Mauricio)
+
+| Paso | Resultado |
+|---|---|
+| Respaldo | `respaldos/prod-2026-12-02.json` (fuera de git): 1 inscripción, 1 ficha de adulto, 1 rol, 3 cuentas |
+| Inventario previo | 5 tablas, 1 vista, 2 funciones, 4 triggers, 14 políticas en `public`. Ningún trigger de `auth` dependía de `public` |
+| Borrado | Una transacción: vista, tablas en cascada y funciones. `auth.users` intacto (3 cuentas) |
+| Baseline | Aplicado como migración `20261202034626_baseline` con el contenido exacto de `0000_baseline.sql` |
+| Equivalencia con local | **Las 8 huellas md5 coinciden** (columnas, constraints, índices, políticas, funciones, triggers, vista, RLS). Consulta en `respaldos/huella.sql` |
+| Rol admin | `mauriciorivas00@gmail.com` → `admin` |
+| Auditoría (A6) | En una transacción revertida: INSERT y UPDATE `submitted → approved` registrados. Sin datos residuales |
+| `get_advisors` (A4) | Sin tablas con RLS sin política, sin vistas `SECURITY DEFINER`, sin `search_path` mutable |
+
+### Avisos nuevos de `get_advisors`
+
+- `audit_inscription_changes()` y `update_timestamp()` son `SECURITY DEFINER`
+  y los roles `anon` y `authenticated` tienen `EXECUTE` sobre ellas (expuestas
+  como RPC). Son funciones de trigger: llamadas fuera de un trigger fallan,
+  así que el riesgo real es bajo. Corrección propuesta: migración que revoque
+  `EXECUTE` a `public`, `anon` y `authenticated`.
+- Protección de contraseñas filtradas desactivada en Auth (ya conocido, §6).
+
+### Desfase de versión de la migración
+
+El historial de producción registra `20261202034626_baseline`; el archivo del
+repo es `0000_baseline.sql`. La CLI de Supabase los vería como migraciones
+distintas. Corrección propuesta: renombrar el archivo a
+`20261202034626_baseline.sql` (en local, `db reset` funciona igual).
+
+### Corregido el 2026-12-01 (aprobado por Mauricio)
+
+- `0000_baseline.sql` → `20261202034626_baseline.sql`. Las referencias
+  anteriores a `0000_baseline.sql` en la spec y en este plan son históricas.
+- Nueva migración `20261202043247_revoke_trigger_functions.sql`: quita
+  `EXECUTE` a `public`, `anon` y `authenticated` sobre las dos funciones de
+  trigger. Aplicada en producción y en local.
+- Verificado en producción: `has_function_privilege` falso para `anon` y
+  `authenticated`; un admin autenticado actualiza una inscripción y la
+  auditoría lo registra **con su `admin_id`** (transacción revertida).
+  `get_advisors` solo reporta la protección de contraseñas filtradas.
+- Historial de migraciones local alineado con producción sin `db reset`
+  (se conservan los datos de prueba locales).
