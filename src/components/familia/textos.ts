@@ -1,6 +1,6 @@
 // Textos fijos del producto (spec 005, §13). Un solo lugar para que no
 // se desincronicen entre pantallas.
-export const PERIODO = 'Inscripciones 2027-2028';
+export const PERIODO = 'Inscripciones 2027';
 export const LEMA = '¡Siempre listos para servir!';
 export const AFILIACION = 'Grupo Scout Los Intrépidos No.1, miembro inscrito a la ASES';
 export const SUBTITULO_PORTADA =

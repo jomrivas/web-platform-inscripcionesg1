@@ -252,3 +252,8 @@ de la etapa 3). Criterios A1–A12 cumplidos, con estas notas:
   contraseña, casilla de confirmación de datos, "¿Con quién vive?" y la ficha
   de solo lectura en la revisión admin (se mantiene editable).
 
+**2026-12-01 — Enmienda posterior al cierre.** El año de inscripción es el
+año calendario (enero–diciembre), igual que `inscription_year`. El periodo
+visible pasa de *Inscripciones 2027-2028* a **Inscripciones 2027**. Solo
+cambia la constante `PERIODO` en `src/components/familia/textos.ts`.
+

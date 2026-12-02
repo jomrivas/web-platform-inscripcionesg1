@@ -1,6 +1,6 @@
 # Dónde quedamos
 
-**Última actualización:** 2026-11-24, 21:45
+**Última actualización:** 2026-12-01, 20:25
 **Rama de trabajo:** `mauricio_dev` — `main` no se toca
 **Siguiente acción:** plan de promoción (A7 de la 002) sobre `web-platform-g1`
 — paso destructivo, requiere aprobación de Mauricio. Antes de liberar a las
@@ -21,10 +21,10 @@ Tres etapas, un commit verificado cada una:
 |---|---|---|
 | 1 | `5440764` | Tokens (decisión 0004), Nunito, íconos, componentes base |
 | 2 | `07bb684` | Portada, ingreso, flujo de familias, fichas por pasos, R9 |
-| 3 | (este cierre) | Panel admin: barra lateral, resumen, listado, revisión |
+| 3 | `57922af` | Panel admin: barra lateral, resumen, listado, revisión |
 
 - Enmienda del 24-nov: **correo obligatorio por cada tutor registrado** (R9) y
-  textos fijos (*Inscripciones 2027-2028*, *¡Siempre listos para servir!*,
+  textos fijos (*Inscripciones 2027*, *¡Siempre listos para servir!*,
   *miembro inscrito a la ASES*, *ordinaria: marzo*).
 - Validado por Mauricio: navegación y firma con el dedo en iPhone; aprobar y
   rechazar con motivo desde el panel.
@@ -32,10 +32,10 @@ Tres etapas, un commit verificado cada una:
 
 ### Hallazgos nuevos
 
-- **`inscription_year` toma el año de envío.** El ciclo de la ASES va de marzo
-  2027 a febrero 2028: una ficha enviada en ene–feb de 2028 caería en otro año
-  que el resto del ciclo, y los filtros y KPIs del panel la separarían.
-  Candidato a spec antes de marzo.
+- ~~`inscription_year` partiría el ciclo marzo–febrero~~ **Resuelto el
+  2026-12-01:** Mauricio confirma que el año de inscripción es el año
+  calendario (enero–diciembre), que es lo que la app ya guarda. El periodo
+  visible queda como *Inscripciones 2027*.
 - **Las pruebas de envío fallan si la cuenta de prueba tiene fichas previas**, y
   la limpieza de la suite borra las fichas de esa cuenta. Pruebas manuales
   siempre con una cuenta propia.
