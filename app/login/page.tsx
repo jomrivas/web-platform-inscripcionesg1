@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
+import { mensajeAuth } from '@/lib/authErrors';
 import Link from 'next/link';
 import { AuthFooter } from '@/components/familia/AuthFooter';
 import { AuthShell } from '@/components/familia/AuthShell';
@@ -32,11 +33,7 @@ export default function LoginPage() {
 
     if (signInError) {
       setLoading(false);
-      setError(
-        signInError.message === 'Invalid login credentials'
-          ? 'Correo o contraseña incorrectos'
-          : signInError.message
-      );
+      setError(mensajeAuth(signInError));
       return;
     }
 

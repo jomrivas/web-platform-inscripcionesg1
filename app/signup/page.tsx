@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
+import { mensajeAuth } from '@/lib/authErrors';
 import Link from 'next/link';
 import { AuthFooter } from '@/components/familia/AuthFooter';
 import { AuthShell } from '@/components/familia/AuthShell';
@@ -48,7 +49,7 @@ export default function SignupPage() {
     setLoading(false);
 
     if (signUpError) {
-      setError(signUpError.message);
+      setError(mensajeAuth(signUpError));
       return;
     }
 
