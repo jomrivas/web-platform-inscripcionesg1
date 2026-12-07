@@ -52,6 +52,31 @@ y queda con sesión iniciada en su inicio.
 Las familias van a abrir el correo desde el celular: la opción PKCE fallaría
 justo en el caso más común.
 
+## 4.1 Modo transitorio: plantilla por defecto de Supabase (2026-12-07)
+
+Supabase no permite editar las plantillas de correo sin SMTP propio. Hasta
+tener Resend con el dominio (Mauricio está comprando 3 dominios en
+BanaHosting), producción usa la plantilla por defecto, cuyo enlace es
+`{{ .ConfirmationURL }}` → `/auth/v1/verify` de Supabase → `redirect_to`.
+
+Para que siga funcionando en otro navegador (A3), la solicitud usa **flujo
+implícito** (no PKCE): Supabase redirige a `/auth/recuperacion` con la sesión
+en el fragmento (`#access_token…&type=recovery`). Esa página:
+
+1. Si el fragmento trae error (`otp_expired`, `access_denied`) → `/recuperar?enlace=vencido` (E3).
+2. Si trae sesión de tipo `recovery` → la guarda (`setSession`), borra el
+   fragmento de la URL y llama a la acción `marcarRecuperacion`, que solo crea
+   la cookie de recuperación si el token tiene `amr` = `recovery` (una sesión
+   normal no puede marcarse).
+3. Lleva a `/restablecer`. De ahí en adelante el flujo es igual (E4, R7).
+
+**Ambos caminos conviven.** `/auth/confirm` (token_hash) queda intacto. El
+cambio al tener Resend es solo de configuración: pegar
+`supabase/templates/recuperar.html` en el dashboard. Ver §7.1.
+
+Requisito en producción: `https://web-platform-inscripcionesg1.vercel.app/**`
+en *Authentication → URL Configuration → Redirect URLs*.
+
 ## 5. Comportamiento esperado
 
 **E1 — Pedir enlace.** Dado un correo, cuando se envía el formulario,
@@ -107,6 +132,16 @@ funciona para todos cuando esté configurado Resend con el dominio
 prueba en producción la hace Mauricio con su correo (miembro del equipo).
 Resend se configura después y cierra A5.
 
+### 7.1 Pasos al tener Resend y el dominio activos
+
+1. Resend: verificar el dominio (registros DNS en BanaHosting) y crear la API key.
+2. Supabase → *Authentication → Emails → SMTP Settings*: host `smtp.resend.com`,
+   puerto 465, usuario `resend`, contraseña = API key, remitente del dominio.
+3. *Email Templates → Reset Password*: asunto
+   «Recupera tu contraseña – Grupo Scout No. 1» y el HTML de
+   `supabase/templates/recuperar.html`. A partir de ahí el enlace usa `/auth/confirm`.
+4. Probar con un correo que no sea del equipo (A5) y marcar A4.
+
 ## 8. Criterios de aceptación
 
 - [x] **A1** Enlace «¿Olvidaste tu contraseña?» visible en el ingreso.
@@ -119,5 +154,7 @@ Resend se configura después y cierra A5.
       un correo que no es del equipo.
 - [x] **A8** Modal informativo antes de guardar y cierre de las demás sesiones
       verificado por E2E (una segunda sesión queda inválida).
+- [x] **A9** Con la plantilla por defecto, el enlace funciona en otro navegador
+      y un enlace vencido o usado lleva a `/recuperar?enlace=vencido` (E2E local).
 - [x] **A6** Mensajes de error en español; sin texto en inglés.
 - [x] **A7** `AGENTS.md` e inventario actualizados (C10).

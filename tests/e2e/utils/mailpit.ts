@@ -34,8 +34,9 @@ export async function esperarEnlaceRecuperacion(
     if (msg) {
       const detalle = await fetch(`${MAILPIT_URL}/api/v1/message/${msg.ID}`);
       const { HTML } = (await detalle.json()) as { HTML: string };
-      const href = HTML.match(/href="([^"]*\/auth\/confirm[^"]*)"/)?.[1];
-      if (!href) throw new Error('El correo no trae el enlace a /auth/confirm');
+      // Plantilla propia: /auth/confirm. Plantilla por defecto: /auth/v1/verify.
+      const href = HTML.match(/href="([^"]*\/auth\/(?:confirm|v1\/verify)[^"]*)"/)?.[1];
+      if (!href) throw new Error('El correo no trae un enlace de recuperación');
       return { asunto: msg.Subject, enlace: href.replace(/&amp;/g, '&') };
     }
     await new Promise((r) => setTimeout(r, 500));

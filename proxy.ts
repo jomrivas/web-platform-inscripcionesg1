@@ -35,7 +35,7 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
   // Rutas públicas (no requieren login). Recuperar contraseña: spec 006, R3
-  const publicPaths = ['/login', '/signup', '/', '/recuperar', '/auth/confirm'];
+  const publicPaths = ['/login', '/signup', '/', '/recuperar', '/auth/confirm', '/auth/recuperacion', '/auth/recuperacion/sesion'];
   const isPublicPath = publicPaths.includes(path);
 
   // /restablecer sin sesión → pedir un enlace nuevo (E5)
