@@ -165,3 +165,13 @@ Candidato a la limpieza de la spec 004.
 - E2E: `recuperar-contrasena.spec.ts` (3 casos, verde). Suite completa: 14/15;
   el fallo restante es `[PENDIENTE-1]` UNIQUE(dui) global, ajeno a esta spec.
 - QA manual de Mauricio en local: OK (2026-12-07).
+
+### 2026-12-07 (tarde) — modo transitorio §4.1
+
+- Supabase no deja editar plantillas sin SMTP propio: producción usa la
+  plantilla por defecto. Nuevo `/auth/recuperacion` (página de cliente) +
+  `POST /auth/recuperacion/sesion` (Route Handler); la solicitud usa flujo implícito.
+- `config.toml`: `additional_redirect_urls` incluye `http://localhost:3000/**`
+  y `http://127.0.0.1:3000/**`.
+- E2E verde en ambos modos (plantilla por defecto y propia): 5/5. Suite: 15/16
+  (`[PENDIENTE-1]`).

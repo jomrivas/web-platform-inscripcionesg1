@@ -2,6 +2,7 @@
 // Spec 006 — Recuperar la contraseña por correo (A1, A2, A3, A6, A8).
 // Requiere Supabase local: el correo se lee en Mailpit.
 
+import { createClient } from '@supabase/supabase-js';
 import { test, expect } from '../../fixtures';
 import { LoginPage } from '../../pages/LoginPage';
 import { RestablecerPage } from '../../pages/RestablecerPage';
@@ -49,6 +50,24 @@ test.describe('Recuperar contraseña (spec 006)', () => {
     await expect(page).toHaveURL(/\/recuperar$/);
   });
 
+  test('§4.1: una sesión iniciada con contraseña no puede marcarse como recuperación', async ({
+    request,
+  }) => {
+    const anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+      auth: { persistSession: false },
+    });
+    const { data, error } = await anon.auth.signInWithPassword({
+      email: USUARIO.email,
+      password: USUARIO.anterior,
+    });
+    expect(error).toBeNull();
+    const r = await request.post('/auth/recuperacion/sesion', {
+      data: { access_token: data.session!.access_token, refresh_token: data.session!.refresh_token },
+    });
+    expect(r.status()).toBe(401);
+    expect(r.headers()['set-cookie'] ?? '').not.toContain('g1_recuperacion=1');
+  });
+
   test('E2/E3/E4/A3/A8: flujo completo con el enlace abierto en otro navegador', async ({
     browser,
     page,
@@ -64,7 +83,11 @@ test.describe('Recuperar contraseña (spec 006)', () => {
     await recuperarPage.pedirEnlace(USUARIO.email);
     await expect(recuperarPage.status).toHaveText(MENSAJE_ENVIADO);
     const { asunto, enlace } = await esperarEnlaceRecuperacion(USUARIO.email);
-    expect(asunto).toBe('Recupera tu contraseña – Grupo Scout No. 1');
+    // Con plantilla propia (§7.1) el enlace va a /auth/confirm; con la de
+    // Supabase por defecto (§4.1), a /auth/v1/verify → /auth/recuperacion.
+    if (enlace.includes('/auth/confirm')) {
+      expect(asunto).toBe('Recupera tu contraseña – Grupo Scout No. 1');
+    }
 
     // A3/E2: el enlace se abre en un contexto distinto del que lo pidió
     const movil = await browser.newContext();

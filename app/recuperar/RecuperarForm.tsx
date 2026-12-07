@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase';
+import { createClient as createImplicitClient } from '@supabase/supabase-js';
 import { mensajeAuth } from '@/lib/authErrors';
 import { MENSAJE_ENVIADO } from '@/lib/recuperacion';
 import { AuthFooter } from '@/components/familia/AuthFooter';
@@ -13,8 +13,6 @@ import { useHidratado } from '@/lib/useHidratado';
 
 
 export function RecuperarForm({ enlaceVencido }: { enlaceVencido: boolean }) {
-  const supabase = createClient();
-
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [enviado, setEnviado] = useState(false);
@@ -26,8 +24,17 @@ export function RecuperarForm({ enlaceVencido }: { enlaceVencido: boolean }) {
     setError('');
     setLoading(true);
 
+    // Flujo implícito (spec 006, §4.1): con la plantilla por defecto de
+    // Supabase el enlace vuelve con la sesión en el fragmento, sin depender
+    // de un verificador guardado en este navegador. Con la plantilla propia
+    // (§7.1) el enlace va a /auth/confirm y redirectTo no se usa.
+    const supabase = createImplicitClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      { auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+    );
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/restablecer`,
+      redirectTo: `${window.location.origin}/auth/recuperacion`,
     });
 
     setLoading(false);

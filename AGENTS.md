@@ -146,7 +146,7 @@ equipo administrativo gestiona, filtra y exporta los registros.
 Se ejecuta en cada request y resuelve 3 reglas:
 
 1. Sin sesión + ruta no pública (`/`, `/login`, `/signup`, `/recuperar`,
-   `/auth/confirm`) → redirige a `/login`. Excepción: `/restablecer` sin
+   `/auth/confirm`, `/auth/recuperacion`, `/auth/recuperacion/sesion`) → redirige a `/login`. Excepción: `/restablecer` sin
    sesión → `/recuperar` (spec 006, E5).
 2. Con sesión + intenta ir a `/login`, `/signup` o `/recuperar` → redirige a
    `/dashboard`.
@@ -166,8 +166,11 @@ Landing (/)
   → Signup (/signup) → confirmación por correo (Supabase Auth)
   → Login (/login) 
       └─ «¿Olvidaste tu contraseña?» (spec 006):
-         /recuperar → correo con enlace (token_hash, vence en 1 h)
-         → /auth/confirm (verifyOtp + cookie g1_recuperacion)
+         /recuperar → correo con enlace (vence en 1 h)
+         → hoy (plantilla por defecto, sin SMTP propio): /auth/v1/verify
+           → /auth/recuperacion (#tokens) → POST /auth/recuperacion/sesion
+           (valida amr otp < 1 h + cookie g1_recuperacion)
+         → con Resend (plantilla propia): /auth/confirm (verifyOtp + cookie)
          → /restablecer → modal «se cerrarán las demás sesiones» → OK
          → updateUser + signOut({scope:'others'}) → /dashboard o /admin
   → Dashboard (/dashboard): selector "Nuevo Formulario" | "Mis Inscripciones"
@@ -227,7 +230,8 @@ app/
 ├── login/page.tsx                        Ingreso (AuthShell)
 ├── signup/page.tsx                       Registro (AuthShell)
 ├── recuperar/                            Pedir enlace de recuperación (spec 006)
-├── auth/confirm/route.ts                 Verifica el token_hash del correo
+├── auth/confirm/route.ts                 Verifica el token_hash (plantilla propia)
+├── auth/recuperacion/                    Enlace de la plantilla por defecto (§4.1)
 ├── restablecer/                          Contraseña nueva + modal + server action
 ├── dashboard/
 │   ├── layout.tsx                        Sesión + FamilyFrame (encabezado, navegación)
