@@ -109,6 +109,13 @@ export default function LoginPage() {
           )}
         </Field>
 
+        <Link
+          href="/recuperar"
+          className="-mt-3 inline-flex min-h-11 items-center self-end text-[15px] font-extrabold text-brand no-underline hover:underline"
+        >
+          ¿Olvidaste tu contraseña?
+        </Link>
+
         {error && (
           <p role="alert" className="m-0 rounded-control bg-danger-soft px-4 py-3 text-sm font-bold text-danger">
             {error}

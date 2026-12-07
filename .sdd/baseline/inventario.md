@@ -152,3 +152,16 @@ de prueba tiene fichas previas (datos residuales).
 **Sin usar:** `src/bg_login_wpg1.jpeg` (la portada ya no usa foto de fondo).
 Candidato a la limpieza de la spec 004.
 
+
+## Actualización 2026-12-07 — spec 006 (recuperar contraseña)
+
+- Rutas nuevas: `/recuperar`, `/auth/confirm` (Route Handler), `/restablecer`
+  (page + server action `cambiarContrasena`).
+- `proxy.ts`: `/recuperar` y `/auth/confirm` públicas; `/restablecer` sin sesión → `/recuperar`.
+- `lib/recuperacion.ts`, `lib/useHidratado.ts`, `supabase/templates/recuperar.html`.
+- `supabase/config.toml`: `minimum_password_length = 8`, plantilla `[auth.email.template.recovery]`.
+- `next.config.ts`: `allowedDevOrigins` incluye `127.0.0.1` (host de los enlaces locales).
+- Registro (`/signup`): mínimo 8 caracteres, igual que Supabase Auth.
+- E2E: `recuperar-contrasena.spec.ts` (3 casos, verde). Suite completa: 14/15;
+  el fallo restante es `[PENDIENTE-1]` UNIQUE(dui) global, ajeno a esta spec.
+- QA manual de Mauricio en local: OK (2026-12-07).

@@ -48,7 +48,8 @@ equipo administrativo gestiona, filtra y exporta los registros.
 ┌─────────────────────────────────────────┐
 │          VERCEL (Hosting)               │
 │  Next.js 14+ App Router                 │
-│  ├─ (auth): /login, /signup             │
+│  ├─ (auth): /login, /signup, /recuperar,│
+│  │   /auth/confirm, /restablecer        │
 │  ├─ (dashboard): /dashboard/*           │
 │  ├─ (admin): /admin/*                   │
 │  └─ api/: Route Handlers                │
@@ -144,9 +145,10 @@ equipo administrativo gestiona, filtra y exporta los registros.
 
 Se ejecuta en cada request y resuelve 3 reglas:
 
-1. Sin sesión + ruta no pública (`/`, `/login`, `/signup`) → redirige a
-   `/login`.
-2. Con sesión + intenta ir a `/login` o `/signup` → redirige a
+1. Sin sesión + ruta no pública (`/`, `/login`, `/signup`, `/recuperar`,
+   `/auth/confirm`) → redirige a `/login`. Excepción: `/restablecer` sin
+   sesión → `/recuperar` (spec 006, E5).
+2. Con sesión + intenta ir a `/login`, `/signup` o `/recuperar` → redirige a
    `/dashboard`.
 3. Con sesión + ruta `/admin/*` + rol ≠ `admin` → redirige a `/dashboard`.
 
@@ -163,6 +165,11 @@ capa de defensa.
 Landing (/) 
   → Signup (/signup) → confirmación por correo (Supabase Auth)
   → Login (/login) 
+      └─ «¿Olvidaste tu contraseña?» (spec 006):
+         /recuperar → correo con enlace (token_hash, vence en 1 h)
+         → /auth/confirm (verifyOtp + cookie g1_recuperacion)
+         → /restablecer → modal «se cerrarán las demás sesiones» → OK
+         → updateUser + signOut({scope:'others'}) → /dashboard o /admin
   → Dashboard (/dashboard): selector "Nuevo Formulario" | "Mis Inscripciones"
   
   Nuevo Formulario (/dashboard/nuevo-formulario)
@@ -219,6 +226,9 @@ app/
 ├── icon.png · apple-icon.png · favicon.ico   Íconos desde el isotipo
 ├── login/page.tsx                        Ingreso (AuthShell)
 ├── signup/page.tsx                       Registro (AuthShell)
+├── recuperar/                            Pedir enlace de recuperación (spec 006)
+├── auth/confirm/route.ts                 Verifica el token_hash del correo
+├── restablecer/                          Contraseña nueva + modal + server action
 ├── dashboard/
 │   ├── layout.tsx                        Sesión + FamilyFrame (encabezado, navegación)
 │   ├── page.tsx                          Inicio: nueva inscripción + tus inscripciones
@@ -255,10 +265,14 @@ lib/
 ├── supabase.ts                           Cliente Supabase (browser)
 ├── supabase-server.ts                    Cliente Supabase (server components)
 ├── validators.ts                         Validación Zod server-side (C5)
+├── authErrors.ts                         Mensajes de Supabase Auth en español
+├── recuperacion.ts                       Constantes de la spec 006 (cookie, mínimo 8, textos)
+├── useHidratado.ts                       Deshabilita envíos hasta hidratar
 └── ramas.ts                              Etiquetas visibles de rama (R5)
 
 public/brand/                             Logo, isotipo y stickers (SVG y PNG)
 proxy.ts                                  Protección de rutas + refresco de sesión
+supabase/templates/recuperar.html         Correo de recuperación (local y dashboard)
 ```
 
 ---
@@ -322,6 +336,8 @@ autor para proyectos de automatización).
   admin (KPIs, filtros, búsqueda, exportación CSV/SQL).
 - Correo obligatorio por tutor (spec 005, A13):
   `specs/user/correo-tutor.spec.ts`, en cliente y directo contra la API.
+- Recuperar contraseña (spec 006): `specs/user/recuperar-contrasena.spec.ts`,
+  lee el correo en Mailpit local (`tests/e2e/utils/mailpit.ts`).
 - Pendiente de cobertura: acciones de aceptar/rechazar inscripción (no
   implementadas aún en la UI), exportación Excel/PDF, edición de
   inscripciones en estado `draft`.
@@ -353,7 +369,7 @@ tocar datos reales o consumir cuota de Resend de producción.
   manualmente vía SQL).
 - Exportación en formato Excel real (actualmente CSV con `Content-Type`
   de Excel) y PDF real (actualmente HTML imprimible).
-- Confirmación/recuperación de contraseña personalizada.
+- Confirmación de correo personalizada (la recuperación está en la spec 006).
 - Remitente de email en Resend: pendiente de definir dominio verificado
   definitivo (placeholder actual: `inscripciones@gruposcout1.sv`).
 

@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
 import { mensajeAuth } from '@/lib/authErrors';
+import { MIN_PASSWORD } from '@/lib/recuperacion';
 import Link from 'next/link';
 import { AuthFooter } from '@/components/familia/AuthFooter';
 import { AuthShell } from '@/components/familia/AuthShell';
@@ -31,8 +32,8 @@ export default function SignupPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres');
+    if (password.length < MIN_PASSWORD) {
+      setError(`La contraseña debe tener al menos ${MIN_PASSWORD} caracteres`);
       return;
     }
 
@@ -126,7 +127,7 @@ export default function SignupPage() {
             value: password,
             onChange: (e) => setPassword(e.target.value),
           },
-          'Mínimo 6 caracteres',
+          `Mínimo ${MIN_PASSWORD} caracteres`,
         )}
         {campo('confirm-password', 'Confirmar contraseña', {
           type: 'password',

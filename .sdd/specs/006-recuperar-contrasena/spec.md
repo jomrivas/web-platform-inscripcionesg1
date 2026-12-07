@@ -109,15 +109,15 @@ Resend se configura después y cierra A5.
 
 ## 8. Criterios de aceptación
 
-- [ ] **A1** Enlace «¿Olvidaste tu contraseña?» visible en el ingreso.
-- [ ] **A2** E1–E5 cubiertos por E2E en local, leyendo el correo en Mailpit.
-- [ ] **A3** El enlace funciona abierto en un contexto de navegador distinto
+- [x] **A1** Enlace «¿Olvidaste tu contraseña?» visible en el ingreso.
+- [x] **A2** E1–E5 cubiertos por E2E en local, leyendo el correo en Mailpit.
+- [x] **A3** El enlace funciona abierto en un contexto de navegador distinto
       del que lo pidió.
 - [ ] **A4** Plantilla de recuperación en español en local (`config.toml`) y
-      en producción (dashboard).
+      en producción (dashboard). *(local listo; falta producción)*
 - [ ] **A5** Tras configurar SMTP en producción, una recuperación real llega a
       un correo que no es del equipo.
-- [ ] **A8** Modal informativo antes de guardar y cierre de las demás sesiones
+- [x] **A8** Modal informativo antes de guardar y cierre de las demás sesiones
       verificado por E2E (una segunda sesión queda inválida).
-- [ ] **A6** Mensajes de error en español; sin texto en inglés.
-- [ ] **A7** `AGENTS.md` e inventario actualizados (C10).
+- [x] **A6** Mensajes de error en español; sin texto en inglés.
+- [x] **A7** `AGENTS.md` e inventario actualizados (C10).

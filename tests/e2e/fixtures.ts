@@ -5,12 +5,16 @@ import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FormularioAdultoPage } from './pages/FormularioAdultoPage';
 import { FormularioBeneficiarioPage } from './pages/FormularioBeneficiarioPage';
+import { RecuperarPage } from './pages/RecuperarPage';
+import { RestablecerPage } from './pages/RestablecerPage';
 
 type E2EFixtures = {
   loginPage: LoginPage;
   dashboardPage: DashboardPage;
   formularioAdultoPage: FormularioAdultoPage;
   formularioBeneficiarioPage: FormularioBeneficiarioPage;
+  recuperarPage: RecuperarPage;
+  restablecerPage: RestablecerPage;
 };
 
 export const test = base.extend<E2EFixtures>({
@@ -25,6 +29,12 @@ export const test = base.extend<E2EFixtures>({
   },
   formularioBeneficiarioPage: async ({ page }, use) => {
     await use(new FormularioBeneficiarioPage(page));
+  },
+  recuperarPage: async ({ page }, use) => {
+    await use(new RecuperarPage(page));
+  },
+  restablecerPage: async ({ page }, use) => {
+    await use(new RestablecerPage(page));
   },
 });
 
