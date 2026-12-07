@@ -34,9 +34,17 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
 
-  // Rutas públicas (no requieren login)
-  const publicPaths = ['/login', '/signup', '/'];
+  // Rutas públicas (no requieren login). Recuperar contraseña: spec 006, R3
+  const publicPaths = ['/login', '/signup', '/', '/recuperar', '/auth/confirm'];
   const isPublicPath = publicPaths.includes(path);
+
+  // /restablecer sin sesión → pedir un enlace nuevo (E5)
+  if (!user && path === '/restablecer') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/recuperar';
+    url.search = '';
+    return NextResponse.redirect(url);
+  }
 
   // Si no hay usuario y la ruta no es pública → redirigir a login
   if (!user && !isPublicPath) {
@@ -45,8 +53,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Si hay usuario y trata de ir a login/signup → redirigir a dashboard
-  if (user && (path === '/login' || path === '/signup')) {
+  // Si hay usuario y trata de ir a login/signup/recuperar → redirigir a dashboard
+  if (user && (path === '/login' || path === '/signup' || path === '/recuperar')) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
     return NextResponse.redirect(url);
