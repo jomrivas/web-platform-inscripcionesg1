@@ -187,12 +187,12 @@ del dominio.
 ## 11. Criterios de aceptación
 
 - [ ] **A1** Dominio verificado en Resend (SPF y DKIM en verde).
-- [ ] **A2** E1–E5 cubiertos por E2E en local con Mailpit y la confirmación activa.
-- [ ] **A3** El enlace de confirmación funciona abierto en otro contexto de navegador.
+- [x] **A2** E1–E5 cubiertos por E2E en local con Mailpit y la confirmación activa.
+- [x] **A3** El enlace de confirmación funciona abierto en otro contexto de navegador.
 - [ ] **A4** En producción, confirmación y recuperación llegan a un correo externo
       al equipo, desde el remitente propio y en español (cierra 006-A4 y 006-A5).
 - [ ] **A5** El aviso «Inscripción registrada» sale del remitente propio y
-      escapa el HTML (E7).
+      escapa el HTML (E7). *(escape listo; remitente en F3)*
 - [ ] **A6** *Confirm email* reactivado en producción después de A4 (R6).
 - [ ] **A7** Ningún secreto en el repo ni en los logs (R4).
-- [ ] **A8** `AGENTS.md`, inventario y `RETOMAR.md` actualizados (C10).
+- [x] **A8** `AGENTS.md`, inventario y `RETOMAR.md` actualizados (C10).

@@ -1,7 +1,7 @@
 // app/login/page.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
 import { mensajeAuth } from '@/lib/authErrors';
@@ -10,8 +10,15 @@ import { AuthFooter } from '@/components/familia/AuthFooter';
 import { AuthShell } from '@/components/familia/AuthShell';
 import { Button } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Field';
+import { ReenviarConfirmacion } from '@/components/familia/ReenviarConfirmacion';
+import { MENSAJE_ENLACE_VENCIDO } from '@/lib/confirmacion';
 
-export default function LoginPage() {
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ enlace?: string }>;
+}) {
+  const { enlace } = use(searchParams);
   const router = useRouter();
   const supabase = createClient();
 
@@ -20,10 +27,13 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  // Cuenta sin confirmar (spec 007, E4): se ofrece reenviar el correo
+  const [noConfirmado, setNoConfirmado] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setNoConfirmado(false);
     setLoading(true);
 
     const { data, error: signInError } = await supabase.auth.signInWithPassword({
@@ -34,6 +44,7 @@ export default function LoginPage() {
     if (signInError) {
       setLoading(false);
       setError(mensajeAuth(signInError));
+      setNoConfirmado(signInError.code === 'email_not_confirmed');
       return;
     }
 
@@ -61,6 +72,12 @@ export default function LoginPage() {
           Ingresa para llenar o revisar tus fichas de inscripción.
         </p>
       </div>
+
+      {(enlace === 'vencido') && (
+        <p role="alert" className="m-0 rounded-control bg-danger-soft px-4 py-3 text-sm font-bold text-danger">
+          {MENSAJE_ENLACE_VENCIDO} Inicia sesión con tu correo para reenviarlo.
+        </p>
+      )}
 
       <form onSubmit={handleLogin} method="post" className="flex flex-col gap-5">
         <Field label="Correo electrónico" id="email">
@@ -126,6 +143,8 @@ export default function LoginPage() {
           {loading ? 'Ingresando...' : 'Iniciar Sesión'}
         </Button>
       </form>
+
+      {noConfirmado && <ReenviarConfirmacion email={email} />}
 
       <p className="m-0 text-center text-[15px] text-muted">
         ¿Primera vez aquí?{' '}

@@ -6,6 +6,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { adultoSchema, beneficiarioSchema } from '@/lib/validators';
 
+/** Escapa texto para insertarlo en el HTML del correo (spec 007, E7). */
+function escaparHtml(texto: string): string {
+  return texto
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 async function getSessionUser() {
   const cookieStore = await cookies();
   const supabase = createServerClient(
@@ -129,8 +139,9 @@ export async function POST(request: NextRequest) {
 
     // 4. Email de confirmación no bloqueante
     const tipoNombre = type === 'adulto' ? 'Adulto Voluntario' : 'Beneficiario';
-    const nombrePersona =
-      (parsed.data as { nombre_completo?: string }).nombre_completo || '';
+    const nombrePersona = escaparHtml(
+      (parsed.data as { nombre_completo?: string }).nombre_completo || ''
+    );
     const fromEmail =
       process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 

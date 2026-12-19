@@ -175,3 +175,17 @@ Candidato a la limpieza de la spec 004.
   y `http://127.0.0.1:3000/**`.
 - E2E verde en ambos modos (plantilla por defecto y propia): 5/5. Suite: 15/16
   (`[PENDIENTE-1]`).
+
+## Actualización 2026-12-19 — spec 007, fase F2 (código en local)
+
+- `/auth/confirm` acepta `type=signup|email` (confirmación) además de `recovery`;
+  otro `type` → `/login?enlace=vencido` (R1).
+- `src/components/familia/ReenviarConfirmacion.tsx` + `lib/confirmacion.ts`:
+  reenvío con mensaje neutro y espera de 60 s; en `/signup` (cuenta creada) y
+  en `/login` (error `email_not_confirmed`).
+- `/login` muestra el aviso de enlace vencido (`?enlace=vencido`).
+- `supabase/templates/confirmar.html`; `config.toml`: `enable_confirmations = true`
+  y `[auth.email.template.confirmation]` (solo local; PRD sigue con la
+  confirmación apagada hasta F5).
+- `/api/inscriptions`: el nombre se escapa en el HTML del aviso (E7).
+- E2E: `confirmar-cuenta.spec.ts` (2 casos, verde). Suite: 17/18 (`[PENDIENTE-1]`).

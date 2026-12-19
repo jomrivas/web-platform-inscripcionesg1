@@ -163,7 +163,9 @@ capa de defensa.
 
 ```
 Landing (/) 
-  → Signup (/signup) → confirmación por correo (Supabase Auth)
+  → Signup (/signup) → correo «Confirma tu cuenta» (spec 007; en PRD se
+    activa al tener SMTP propio) → /auth/confirm?type=signup → /dashboard
+    · Sin confirmar: el ingreso ofrece «Reenviar correo de confirmación»
   → Login (/login) 
       └─ «¿Olvidaste tu contraseña?» (spec 006):
          /recuperar → correo con enlace (vence en 1 h)
@@ -230,7 +232,7 @@ app/
 ├── login/page.tsx                        Ingreso (AuthShell)
 ├── signup/page.tsx                       Registro (AuthShell)
 ├── recuperar/                            Pedir enlace de recuperación (spec 006)
-├── auth/confirm/route.ts                 Verifica el token_hash (plantilla propia)
+├── auth/confirm/route.ts                 token_hash: recovery (006) y signup (007)
 ├── auth/recuperacion/                    Enlace de la plantilla por defecto (§4.1)
 ├── restablecer/                          Contraseña nueva + modal + server action
 ├── dashboard/
@@ -271,12 +273,14 @@ lib/
 ├── validators.ts                         Validación Zod server-side (C5)
 ├── authErrors.ts                         Mensajes de Supabase Auth en español
 ├── recuperacion.ts                       Constantes de la spec 006 (cookie, mínimo 8, textos)
+├── confirmacion.ts                       Constantes de la spec 007 (textos, espera de reenvío)
 ├── useHidratado.ts                       Deshabilita envíos hasta hidratar
 └── ramas.ts                              Etiquetas visibles de rama (R5)
 
 public/brand/                             Logo, isotipo y stickers (SVG y PNG)
 proxy.ts                                  Protección de rutas + refresco de sesión
 supabase/templates/recuperar.html         Correo de recuperación (local y dashboard)
+supabase/templates/confirmar.html         Correo de confirmación de cuenta (spec 007)
 ```
 
 ---
@@ -342,6 +346,8 @@ autor para proyectos de automatización).
   `specs/user/correo-tutor.spec.ts`, en cliente y directo contra la API.
 - Recuperar contraseña (spec 006): `specs/user/recuperar-contrasena.spec.ts`,
   lee el correo en Mailpit local (`tests/e2e/utils/mailpit.ts`).
+- Confirmación de cuenta (spec 007): `specs/user/confirmar-cuenta.spec.ts`
+  (local con `enable_confirmations = true`).
 - Pendiente de cobertura: acciones de aceptar/rechazar inscripción (no
   implementadas aún en la UI), exportación Excel/PDF, edición de
   inscripciones en estado `draft`.
