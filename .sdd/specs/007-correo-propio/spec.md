@@ -144,19 +144,23 @@ caracteres como `<` o `&`, se ven como texto, no como HTML.
 - **R7** Las cuentas existentes (creadas con la confirmación apagada) ya
   figuran como confirmadas y no se tocan.
 
-## 8. DNS (BanaHosting, editor de zonas)
+## 8. DNS (BanaHosting, Gestión de DNS del dominio)
 
-Valores exactos al crear el dominio en Resend. Forma esperada:
+Registros que pide Resend (2026-12-19). En el panel, TXT figura como «SPF (txt)».
 
-| Tipo | Nombre | Valor | Para qué |
+| Tipo | Host | Valor | Para qué |
 |---|---|---|---|
-| MX | `send` | `feedback-smtp.<región>.amazonses.com` (prioridad 10) | Rebotes |
-| TXT | `send` | `v=spf1 include:amazonses.com ~all` | SPF |
-| TXT | `resend._domainkey` | `p=…` (clave que da Resend) | DKIM |
-| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:<buzón>` | DMARC (recomendado) |
+| TXT | `resend._domainkey` | `p=MIGfMA…wIDAQAB` (clave pública DKIM, completa) | Firma DKIM |
+| CNAME | `rsend` | `rsend.forge.rmta.net` | Envío (SPF / rebotes) |
+| CNAME | `send` | `send.forge.rmta.net` | Envío (SPF / rebotes) |
+| TXT | `_dmarc` | `v=DMARC1; p=none;` | DMARC (recomendado) |
 
-No chocan con el **reenvío de email** de BanaHosting, que usa el MX de la raíz
-del dominio.
+*Enable receiving* queda apagado. No chocan con el **reenvío de email** de
+BanaHosting, que usa el MX de la raíz del dominio.
+
+**Nameservers:** `ns1/ns2/ns3.dnsowl.com` (NameSilo). La Gestión de DNS del panel de
+BanaHosting publica ahí; la delegación inicial a `net-ns*.banahosting.com` no
+publicaba nada y se cambió el 2026-12-19. Dominio verificado en Resend a las 15:33.
 
 ## 9. Fases
 
@@ -186,7 +190,7 @@ del dominio.
 
 ## 11. Criterios de aceptación
 
-- [ ] **A1** Dominio verificado en Resend (SPF y DKIM en verde).
+- [x] **A1** Dominio verificado en Resend (SPF y DKIM en verde). *(2026-12-19 15:33)*
 - [x] **A2** E1–E5 cubiertos por E2E en local con Mailpit y la confirmación activa.
 - [x] **A3** El enlace de confirmación funciona abierto en otro contexto de navegador.
 - [ ] **A4** En producción, confirmación y recuperación llegan a un correo externo
