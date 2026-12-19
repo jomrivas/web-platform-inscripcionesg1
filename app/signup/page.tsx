@@ -6,6 +6,9 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
 import { mensajeAuth } from '@/lib/authErrors';
 import { MIN_PASSWORD } from '@/lib/recuperacion';
+import { MENSAJE_CUENTA_CREADA } from '@/lib/confirmacion';
+import { ReenviarConfirmacion } from '@/components/familia/ReenviarConfirmacion';
+import { useHidratado } from '@/lib/useHidratado';
 import Link from 'next/link';
 import { AuthFooter } from '@/components/familia/AuthFooter';
 import { AuthShell } from '@/components/familia/AuthShell';
@@ -22,6 +25,7 @@ export default function SignupPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+  const hidratado = useHidratado();
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +47,7 @@ export default function SignupPage() {
       email,
       password,
       options: {
-        emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/login`,
+        emailRedirectTo: `${window.location.origin}/auth/confirm`,
       },
     });
 
@@ -76,10 +80,11 @@ export default function SignupPage() {
             </svg>
           </span>
           <h1 className="m-0 text-2xl font-black">¡Cuenta creada!</h1>
-          <p className="m-0 text-[15px] leading-normal text-muted">
-            Revisa tu correo para confirmar tu cuenta antes de iniciar sesión.
+          <p role="status" className="m-0 text-[15px] leading-normal text-muted">
+            {MENSAJE_CUENTA_CREADA}
           </p>
-          <ButtonLink href="/login" size="lg" fullWidth>
+          <ReenviarConfirmacion email={email} />
+          <ButtonLink href="/login" variant="ghost" size="lg" fullWidth>
             Ir a Iniciar Sesión
           </ButtonLink>
         </div>
@@ -143,7 +148,7 @@ export default function SignupPage() {
           </p>
         )}
 
-        <Button type="submit" size="lg" fullWidth disabled={loading}>
+        <Button type="submit" size="lg" fullWidth disabled={!hidratado || loading}>
           {loading ? 'Creando cuenta...' : 'Registrarme'}
         </Button>
       </form>

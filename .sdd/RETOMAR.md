@@ -1,16 +1,39 @@
 # Dónde quedamos
 
-**Última actualización:** 2026-12-02, 01:20
-**Rama de trabajo:** `mauricio_dev` (`bcb13d0`, con push) — `main` no se toca
-**Siguiente acción:** spec nueva **"¿Olvidaste tu contraseña?"** (recuperación
-por correo). Después, merge de `mauricio_dev` a `main` (requiere OK de
-Mauricio) y prueba interna con los dirigentes.
+**Última actualización:** 2026-12-19
+**Rama de trabajo:** `mauricio_dev` — `main` solo con OK de Mauricio
+**Producción:** `main` = `66e0336` (specs 002, 005 y 006)
+**Siguiente acción:** spec 007, fase **F1** (Mauricio): activar
+`gruposcout1losintrepidos.org` en BanaHosting (compra 2026-12-19, *pendiente*),
+crear el dominio en Resend y cargar los registros DNS. Luego F3 guiada.
 
 Este archivo se actualiza al dejar el proyecto, no al empezar.
 
 > **Al retomar, revisar la rama primero.** GitHub Desktop abre el repo en la
-> última rama seleccionada y el 2026-11-20 el checkout apareció en `main`, que
-> no tiene nada del trabajo nuevo (ni baseline, ni `config.toml`, ni scripts).
+> última rama seleccionada.
+
+## 2026-12-19 — Spec 007 (correo propio), F2 lista en local
+
+- Dominio comprado: **`gruposcout1losintrepidos.org`** (antes los documentos
+  decían `.com`). Al 19-dic aún no resolvía en DNS (estado *pendiente*).
+- Spec 007 aprobada (Q1 remitente `inscripciones@…org`, Q2 raíz del dominio en
+  Resend, Q3 subdominio `inscripciones.` después, Q4 se mantiene `/auth/recuperacion`).
+- F2 hecha en `mauricio_dev`, **sin merge**: confirmación de cuenta con
+  `token_hash`, reenviar correo, aviso con nombre escapado. E2E 17/18.
+- **Riesgo:** Resend gratis = 100 correos/día (los recibidos cuentan). Revisar
+  volumen antes de marzo.
+
+## 2026-12-07 — Spec 006 (recuperar contraseña) en producción
+
+- Producción usa la **plantilla por defecto** de Supabase (no se puede editar
+  sin SMTP propio): enlace → `/auth/recuperacion` (flujo implícito, valida
+  `amr` otp < 1 h). `/auth/confirm` + `supabase/templates/recuperar.html`
+  quedan listos para F3 de la 007.
+- Mínimo de contraseña 8 en producción (dashboard) y en local.
+- Admin nuevo: la Responsable de grupo (`grupo01@scouts.org.sv`), cuenta propia.
+  Su recuperación no le llega hasta tener SMTP propio: si la olvida,
+  `scripts/cambiar-password.mjs`.
+- Merges a `main`: `3bf01d1` y `66e0336`.
 
 ## 2026-12-01 — Promoción interna (plan de la 002, fases 1 y 2)
 
@@ -19,7 +42,7 @@ Detalle completo en `.sdd/specs/002-baseline-limpio/plan.md`.
 - **Decisiones:** la prueba con dirigentes corre en producción, con limpieza
   antes de abrir a familias. Confirmación de correo **desactivada** para la
   prueba; SMTP con Resend queda para el lanzamiento, con el dominio
-  `gruposcout1losintrepidos.com` (subdominio `inscripciones.`).
+  `gruposcout1losintrepidos.org` (subdominio `inscripciones.`). *(Antes figuraba `.com`; el dominio comprado el 2026-12-19 es `.org`.)*
 - **Producción reconstruida:** schema viejo borrado, baseline aplicado e
   idéntico a local (8 huellas md5). Migraciones en producción y en el repo:
   `20261202034626_baseline`, `20261202043247_revoke_trigger_functions`.
@@ -33,15 +56,12 @@ Detalle completo en `.sdd/specs/002-baseline-limpio/plan.md`.
   Site URL = `https://web-platform-inscripcionesg1.vercel.app`.
 - Mensajes de Supabase Auth traducidos (`lib/authErrors.ts`).
 
-### Pendiente antes del merge a `main`
-
-1. **"¿Olvidaste tu contraseña?"** — falta por completo (pantalla para pedir
-   el enlace y para poner la contraseña nueva). Spec nueva.
+### ~~Pendiente antes del merge a `main`~~ (hecho el 2026-12-07, spec 006)
 
 ### Pendiente antes de abrir a familias
 
 - Limpiar fichas `PRUEBA_` y las que marquen los dirigentes.
-- SMTP propio con Resend en el dominio nuevo; reactivar *Confirm email*.
+- SMTP propio con Resend en el dominio nuevo; reactivar *Confirm email* → **spec 007**.
 - `[PENDIENTE-1]` UNIQUE(dui) global (bloquea reinscripción de adultos en 2028).
 - Vercel: 13 variables sobrantes de una integración de Supabase anterior
   (`POSTGRES_*`, `SUPABASE_JWT_SECRET`…); `RESEND_FROM_EMAIL` no definida.

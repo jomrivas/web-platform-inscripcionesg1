@@ -22,7 +22,12 @@ export async function contarCorreos(email: string): Promise<number> {
 }
 
 /** Espera el correo de recuperación y devuelve asunto y enlace. */
-export async function esperarEnlaceRecuperacion(
+export const esperarEnlaceRecuperacion = (email: string, timeoutMs?: number) =>
+  esperarEnlaceCorreo(email, timeoutMs);
+
+/** Espera el correo más reciente con enlace de Auth (confirmación o
+ *  recuperación) y devuelve asunto y enlace. */
+export async function esperarEnlaceCorreo(
   email: string,
   timeoutMs = 20_000
 ): Promise<{ asunto: string; enlace: string }> {
@@ -41,5 +46,5 @@ export async function esperarEnlaceRecuperacion(
     }
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error(`No llegó el correo de recuperación a ${email}`);
+  throw new Error(`No llegó el correo a ${email}`);
 }

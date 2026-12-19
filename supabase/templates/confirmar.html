@@ -1,0 +1,48 @@
+<!-- Correo de confirmación de cuenta (spec 007, §5.2).
+     Local: supabase/config.toml → [auth.email.template.confirmation].
+     Producción: pegar este HTML en Dashboard → Authentication → Email Templates → Confirm signup. -->
+<!DOCTYPE html>
+<html lang="es">
+  <body style="margin:0;padding:0;background:#f4f6fb;font-family:Arial,Helvetica,sans-serif;color:#141b3d;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:24px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="background:#0e1754;padding:24px;text-align:center;">
+                <p style="margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;font-weight:bold;">Grupo Scout No. 1</p>
+                <p style="margin:4px 0 0;font-size:20px;color:#f2eb0c;font-weight:900;">Los Intrépidos</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px 28px 8px;">
+                <h1 style="margin:0 0 12px;font-size:22px;">Confirma tu cuenta</h1>
+                <p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#3b4366;">
+                  Gracias por crear tu cuenta en la plataforma de inscripciones del grupo.
+                  Pulsa el botón para confirmar tu correo y empezar. El enlace vence en <strong>1 hora</strong> y sirve una sola vez.
+                </p>
+                <p style="margin:0 0 24px;text-align:center;">
+                  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/dashboard"
+                     style="display:inline-block;background:#0e1754;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 28px;border-radius:12px;">
+                    Confirmar mi cuenta
+                  </a>
+                </p>
+                <p style="margin:0 0 20px;font-size:13px;line-height:1.5;color:#5a6380;">
+                  Si no creaste esta cuenta, ignora este correo.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="height:8px;background:linear-gradient(90deg,#f2eb0c 0 25%,#0e1754 25% 50%,#f2eb0c 50% 75%,#0e1754 75%);"></td>
+            </tr>
+            <tr>
+              <td style="padding:16px 28px 24px;text-align:center;">
+                <p style="margin:0;font-size:15px;font-weight:900;color:#0e1754;">¡Siempre listos para servir!</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
