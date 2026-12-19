@@ -19,7 +19,7 @@ Detalle completo en `.sdd/specs/002-baseline-limpio/plan.md`.
 - **Decisiones:** la prueba con dirigentes corre en producción, con limpieza
   antes de abrir a familias. Confirmación de correo **desactivada** para la
   prueba; SMTP con Resend queda para el lanzamiento, con el dominio
-  `gruposcout1losintrepidos.com` (subdominio `inscripciones.`).
+  `gruposcout1losintrepidos.org` (subdominio `inscripciones.`). *(Antes figuraba `.com`; el dominio comprado el 2026-12-19 es `.org`.)*
 - **Producción reconstruida:** schema viejo borrado, baseline aplicado e
   idéntico a local (8 huellas md5). Migraciones en producción y en el repo:
   `20261202034626_baseline`, `20261202043247_revoke_trigger_functions`.
