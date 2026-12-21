@@ -1,8 +1,8 @@
 // components/EditorInscripcion.tsx
 // Revisión admin (tablero 8 · Revisión de ficha): estado y aprobación
 // arriba, motivo de rechazo en el panel lateral y la ficha editable por
-// secciones (pasos). El historial del tablero queda fuera de alcance
-// (spec 005, §11: depende de registrar al admin en audit_log).
+// secciones (pasos). El historial (spec 009) se arma en el servidor y llega
+// como prop.
 'use client';
 
 import React, { useState } from 'react';
@@ -14,6 +14,8 @@ import FormularioBeneficiario from '@/components/FormularioBeneficiario';
 import { Button } from '@/components/ui/Button';
 import { RamaChip, StatusChip } from '@/components/ui/Chips';
 import { Field, Textarea } from '@/components/ui/Field';
+import { HistorialInscripcion } from '@/components/HistorialInscripcion';
+import type { EntradaHistorial } from '@/lib/historial';
 
 interface EditorInscripcionProps {
   inscription: {
@@ -27,6 +29,7 @@ interface EditorInscripcionProps {
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   initialForm: Record<string, any>;
+  historial: EntradaHistorial[];
 }
 
 const STATUS_LABEL: Record<string, string> = {
@@ -36,7 +39,7 @@ const STATUS_LABEL: Record<string, string> = {
   rejected: 'Rechazada',
 };
 
-export default function EditorInscripcion({ inscription, initialForm }: EditorInscripcionProps) {
+export default function EditorInscripcion({ inscription, initialForm, historial }: EditorInscripcionProps) {
   const router = useRouter();
   const supabase = createClient();
   const [status, setStatus] = useState(inscription.status);
@@ -99,6 +102,7 @@ export default function EditorInscripcion({ inscription, initialForm }: EditorIn
       const result = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(result.error || 'Error al guardar');
       setMessage({ ok: true, text: '✓ Ficha actualizada correctamente.' });
+      router.refresh();
     } catch (e: unknown) {
       setMessage({ ok: false, text: 'Error: ' + (e instanceof Error ? e.message : 'no se pudo guardar') });
     } finally {
@@ -203,6 +207,7 @@ export default function EditorInscripcion({ inscription, initialForm }: EditorIn
               )}
             </Field>
           </div>
+          <HistorialInscripcion entradas={historial} />
           <p className="m-0 px-1 text-xs break-all text-muted">ID: {inscription.id}</p>
         </aside>
       </div>

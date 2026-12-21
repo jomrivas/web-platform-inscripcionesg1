@@ -104,3 +104,27 @@ export async function adultConstraintsAllowExtended(): Promise<boolean> {
   await supabase.from('inscriptions').delete().eq('id', ins.id);
   return !error;
 }
+
+/** Crea (o reutiliza) un usuario con rol admin para pruebas (spec 009). */
+export async function ensureAdminUser(
+  supabase: SupabaseClient,
+  email: string,
+  password: string
+): Promise<string> {
+  const id = await ensureTestUser(supabase, email, password);
+  const { error } = await supabase
+    .from('user_roles')
+    .upsert({ user_id: id, role: 'admin' }, { onConflict: 'user_id' });
+  if (error) throw error;
+  return id;
+}
+
+/** Cliente con la sesión de un usuario (para probar RLS como lo haría él). */
+export async function clienteConSesion(email: string, password: string) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const c = createClient(url, anon, { auth: { persistSession: false } });
+  const { data, error } = await c.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return { client: c, token: data.session!.access_token, userId: data.user!.id };
+}

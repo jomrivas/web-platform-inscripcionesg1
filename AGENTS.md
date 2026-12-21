@@ -155,6 +155,11 @@ Se ejecuta en cada request y resuelve 3 reglas:
 El layout de `/admin` repite esta verificación server-side como segunda
 capa de defensa.
 
+**Escrituras (spec 009):** las familias no escriben directo en la base; todo
+pasa por `/api/inscriptions` (Zod + clave de servicio). Los admins escriben con
+su propia sesión (PATCH/PUT de `/api/inscriptions/[id]`) para que los triggers
+de auditoría registren `auth.uid()`. `audit_log` solo la escriben los triggers.
+
 ---
 
 ## 5. Flujos funcionales
@@ -275,6 +280,7 @@ lib/
 ├── recuperacion.ts                       Constantes de la spec 006 (cookie, mínimo 8, textos)
 ├── confirmacion.ts                       Constantes de la spec 007 (textos, espera de reenvío)
 ├── duiPorAnio.ts                         Spec 008: detecta el choque de DUI y arma el mensaje 409
+├── historial.ts                          Spec 009: historial de auditoría para la revisión admin
 ├── useHidratado.ts                       Deshabilita envíos hasta hidratar
 └── ramas.ts                              Etiquetas visibles de rama (R5)
 
@@ -351,6 +357,8 @@ autor para proyectos de automatización).
   (local con `enable_confirmations = true`).
 - Una ficha de adulto vigente por DUI y año (spec 008): `specs/user/dui-por-anio.spec.ts`
   (API + base, incluye envíos simultáneos).
+- Auditoría y permisos (spec 009): `specs/admin/auditoria-permisos.spec.ts`
+  (REST con sesión de familia y `anon`, autor en la auditoría, historial).
 - Pendiente de cobertura: acciones de aceptar/rechazar inscripción (no
   implementadas aún en la UI), exportación Excel/PDF, edición de
   inscripciones en estado `draft`.
