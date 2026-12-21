@@ -2,7 +2,7 @@
 id: 006
 slug: recuperar-contrasena
 titulo: Recuperar la contraseña por correo
-estado: aprobada
+estado: cerrada
 aprobada: 2026-12-07
 prioridad: alta
 creada: 2026-12-07
@@ -148,9 +148,9 @@ Resend se configura después y cierra A5.
 - [x] **A2** E1–E5 cubiertos por E2E en local, leyendo el correo en Mailpit.
 - [x] **A3** El enlace funciona abierto en un contexto de navegador distinto
       del que lo pidió.
-- [ ] **A4** Plantilla de recuperación en español en local (`config.toml`) y
-      en producción (dashboard). *(local listo; falta producción)*
-- [ ] **A5** Tras configurar SMTP en producción, una recuperación real llega a
+- [x] **A4** Plantilla de recuperación en español en local (`config.toml`) y
+      en producción (dashboard).
+- [x] **A5** Tras configurar SMTP en producción, una recuperación real llega a
       un correo que no es del equipo.
 - [x] **A8** Modal informativo antes de guardar y cierre de las demás sesiones
       verificado por E2E (una segunda sesión queda inválida).
@@ -158,3 +158,7 @@ Resend se configura después y cierra A5.
       y un enlace vencido o usado lleva a `/recuperar?enlace=vencido` (E2E local).
 - [x] **A6** Mensajes de error en español; sin texto en inglés.
 - [x] **A7** `AGENTS.md` e inventario actualizados (C10).
+
+
+**Cierre 2026-12-21:** A4 y A5 cerrados con la spec 007 (SMTP de Resend y
+plantilla propia en producción; prueba con un buzón externo).

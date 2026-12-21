@@ -1,16 +1,29 @@
 # Dónde quedamos
 
-**Última actualización:** 2026-12-19
+**Última actualización:** 2026-12-21
 **Rama de trabajo:** `mauricio_dev` — `main` solo con OK de Mauricio
-**Producción:** `main` = `66e0336` (specs 002, 005 y 006)
-**Siguiente acción:** spec 007, fase **F1** (Mauricio): activar
-`gruposcout1losintrepidos.org` en BanaHosting (compra 2026-12-19, *pendiente*),
-crear el dominio en Resend y cargar los registros DNS. Luego F3 guiada.
+**Producción:** `main` = `11e7dea` (specs 002, 005, 006 y 007)
+**Siguiente acción:** pendientes antes de abrir a familias (abajo). Ninguna spec
+en curso.
 
 Este archivo se actualiza al dejar el proyecto, no al empezar.
 
 > **Al retomar, revisar la rama primero.** GitHub Desktop abre el repo en la
 > última rama seleccionada.
+
+## 2026-12-21 — Spec 007 cerrada y producción limpia
+
+- Correo propio activo: Resend + `inscripciones@gruposcout1losintrepidos.org`
+  (NS `ns1-3.dnsowl.com`, NameSilo vía BanaHosting). *Confirm email* **activado**.
+- Producción limpia: solo 2 cuentas (Mauricio y la Responsable, ambas admin),
+  0 fichas, 0 auditoría. Respaldo previo `respaldos/prod-2026-12-21.json`.
+- Pendientes antes de abrir a familias:
+  - `[PENDIENTE-1]` UNIQUE(dui) global.
+  - Vercel: borrar 13 variables sobrantes (`POSTGRES_*`, `SUPABASE_JWT_SECRET`…).
+  - Revocar la API key vieja de Resend si era de otra cuenta.
+  - Protección de contraseñas filtradas (aviso del linter de Supabase).
+  - Resend gratis: 100 correos/día; revisar volumen antes de marzo.
+  - Subdominio `inscripciones.` → Vercel (spec aparte; cambia la Site URL).
 
 ## 2026-12-19 — Spec 007 (correo propio), F2 lista en local
 
