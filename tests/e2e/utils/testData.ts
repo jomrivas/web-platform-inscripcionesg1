@@ -6,6 +6,13 @@ import './env';
 
 export const E2E_PREFIX = 'E2E_TEST_';
 
+/** DUI con formato válido y valor aleatorio. Spec 008: cada ficha de adulto
+ *  vigente necesita un DUI propio por año, así que cada caso usa uno nuevo. */
+export function duiUnico(): string {
+  const n = String(Math.floor(Math.random() * 1e8)).padStart(8, '0');
+  return `${n}-${Math.floor(Math.random() * 10)}`;
+}
+
 export const TEST_USER = {
   email: process.env.E2E_TEST_EMAIL || 'e2e.formularios@gruposcout1.test',
   password: process.env.E2E_TEST_PASSWORD || 'E2eTest123!',

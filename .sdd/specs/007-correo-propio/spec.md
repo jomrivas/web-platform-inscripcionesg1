@@ -2,7 +2,7 @@
 id: 007
 slug: correo-propio
 titulo: Correo propio con Resend y confirmación de cuenta
-estado: aprobada
+estado: cerrada
 prioridad: alta
 creada: 2026-12-19
 aprobada: 2026-12-19
@@ -193,10 +193,22 @@ publicaba nada y se cambió el 2026-12-19. Dominio verificado en Resend a las 15
 - [x] **A1** Dominio verificado en Resend (SPF y DKIM en verde). *(2026-12-19 15:33)*
 - [x] **A2** E1–E5 cubiertos por E2E en local con Mailpit y la confirmación activa.
 - [x] **A3** El enlace de confirmación funciona abierto en otro contexto de navegador.
-- [ ] **A4** En producción, confirmación y recuperación llegan a un correo externo
+- [x] **A4** En producción, confirmación y recuperación llegan a un correo externo
       al equipo, desde el remitente propio y en español (cierra 006-A4 y 006-A5).
-- [ ] **A5** El aviso «Inscripción registrada» sale del remitente propio y
-      escapa el HTML (E7). *(escape listo; remitente en F3)*
-- [ ] **A6** *Confirm email* reactivado en producción después de A4 (R6).
-- [ ] **A7** Ningún secreto en el repo ni en los logs (R4).
+- [x] **A5** El aviso «Inscripción registrada» sale del remitente propio y
+      escapa el HTML (E7).
+- [x] **A6** *Confirm email* reactivado en producción después de A4 (R6).
+- [x] **A7** Ningún secreto en el repo ni en los logs (R4).
 - [x] **A8** `AGENTS.md`, inventario y `RETOMAR.md` actualizados (C10).
+
+## 12. Cierre (2026-12-21)
+
+- F3: SMTP de Resend en Supabase, plantillas en español, rate limit 60/h,
+  `RESEND_API_KEY` y `RESEND_FROM_EMAIL` en Vercel.
+- F4: merge a `main` `11e7dea`.
+- Pruebas de Mauricio en producción con buzones externos (Yopmail):
+  recuperación (E6), aviso de inscripción (E7) y confirmación de cuenta en
+  otro navegador, con enlace reusado → aviso de vencido (E1–E3).
+- F5: *Confirm email* **activado** en producción.
+- Limpieza: respaldo `respaldos/prod-2026-12-21.json` (fuera de git) y borrado
+  de cuentas de prueba, fichas y auditoría. Quedan 2 cuentas, ambas admin.
