@@ -202,7 +202,7 @@ Candidato a la limpieza de la spec 004.
 
 ## Actualización 2026-12-21 — spec 009 (auditoría y permisos)
 
-- Migración `20261221230000_auditoria_y_permisos.sql`: se eliminan las políticas
+- Migración `20261221223007_auditoria_y_permisos.sql`: se eliminan las políticas
   de escritura de familias (inscripciones y fichas) y `system_create_audit_log`;
   nuevas `admins_update_{adult,beneficiary}_forms`; privilegios de escritura en
   `audit_log` revocados a `anon`/`authenticated`; trigger `audit_form_changes`

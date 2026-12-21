@@ -2,7 +2,7 @@
 id: 009
 slug: auditoria-y-permisos
 titulo: Auditoría confiable y permisos de escritura cerrados
-estado: aprobada
+estado: cerrada
 prioridad: alta
 creada: 2026-12-21
 aprobada: 2026-12-21
@@ -126,7 +126,12 @@ médicos en la lista).
       sesión de familia y `anon`).
 - [x] **A2** E6: historial visible en la revisión admin con quién y cuándo.
 - [x] **A3** Suite E2E completa en verde.
-- [ ] **A4** Migración aplicada en local y producción con huellas iguales;
+- [x] **A4** Migración aplicada en local y producción con huellas iguales;
       `get_advisors` sin avisos nuevos.
 - [x] **A5** Se eliminan los `insert` manuales rotos de la API.
 - [x] **A6** `AGENTS.md`, inventario y `RETOMAR.md` actualizados (C10).
+
+**Cierre 2026-12-21:** migración en producción `20261221223007`, 8 huellas md5
+iguales a local, privilegios verificados (`anon` sin escritura; `authenticated`
+solo UPDATE bajo RLS; nadie inserta en `audit_log`), `get_advisors` sin avisos
+nuevos. Merge a `main`.
