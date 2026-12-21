@@ -2,7 +2,7 @@
 
 **Última actualización:** 2026-12-21
 **Rama de trabajo:** `mauricio_dev` — `main` solo con OK de Mauricio
-**Producción:** `main` = `11e7dea` (specs 002, 005, 006 y 007)
+**Producción:** specs 002, 005, 006, 007 y 008 (ver `git log main`)
 **Siguiente acción:** pendientes antes de abrir a familias (abajo). Ninguna spec
 en curso.
 
@@ -18,7 +18,9 @@ Este archivo se actualiza al dejar el proyecto, no al empezar.
 - Producción limpia: solo 2 cuentas (Mauricio y la Responsable, ambas admin),
   0 fichas, 0 auditoría. Respaldo previo `respaldos/prod-2026-12-21.json`.
 - Pendientes antes de abrir a familias:
-  - `[PENDIENTE-1]` UNIQUE(dui) global.
+  - ~~`[PENDIENTE-1]` UNIQUE(dui) global~~ → resuelto por la **spec 008** (2026-12-21).
+  - Auditoría: los inserts de PATCH/PUT en `/api/inscriptions/[id]` fallan en silencio
+    (la edición de fichas por admin no se audita, C6). Spec nueva.
   - Vercel: borrar 13 variables sobrantes (`POSTGRES_*`, `SUPABASE_JWT_SECRET`…).
   - Revocar la API key vieja de Resend si era de otra cuenta.
   - Protección de contraseñas filtradas (aviso del linter de Supabase).

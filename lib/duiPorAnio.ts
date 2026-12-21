@@ -1,6 +1,6 @@
 // lib/duiPorAnio.ts — Spec 008: una ficha de adulto vigente por DUI y año.
 // La base lanza SQLSTATE 23505 con HINT 'dui_por_anio' (migración
-// 20261221220000_dui_por_anio.sql); aquí se traduce a un mensaje en español.
+// 20261221215134_dui_por_anio.sql); aquí se traduce a un mensaje en español.
 
 type ErrorDb = { code?: string; hint?: string | null; message?: string } | null | undefined;
 

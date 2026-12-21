@@ -312,7 +312,7 @@ create table if not exists public.beneficiary_forms (
 -- inscriptions y un indice no puede consultar otra tabla, asi que exige un
 -- cambio de modelo (columna denormalizada o constraint con trigger). Eso es
 -- rediseño y queda fuera de esta spec por R1. Ver spec 004.
--- RESUELTO por la spec 008 (migración 20261221220000_dui_por_anio.sql):
+-- RESUELTO por la spec 008 (migración 20261221215134_dui_por_anio.sql):
 -- una ficha vigente por (dui, año), con trigger. No editar este bloque:
 -- el baseline ya está aplicado.
 alter table public.adult_forms drop constraint if exists adult_forms_dui_key;

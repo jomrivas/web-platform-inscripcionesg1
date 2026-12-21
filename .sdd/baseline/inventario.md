@@ -192,7 +192,7 @@ Candidato a la limpieza de la spec 004.
 
 ## Actualización 2026-12-21 — spec 008 (DUI por año)
 
-- Migración `20261221220000_dui_por_anio.sql`: se elimina `adult_forms_dui_key`
+- Migración `20261221215134_dui_por_anio.sql`: se elimina `adult_forms_dui_key`
   (UNIQUE global, `[PENDIENTE-1]`); triggers `adult_forms_dui_por_anio` e
   `inscriptions_dui_por_anio` con `pg_advisory_xact_lock`; 23505 + HINT `dui_por_anio`.
 - API: 409 en español en POST `/api/inscriptions`, PATCH (reactivar) y PUT (editar DUI).

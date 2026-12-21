@@ -2,7 +2,7 @@
 id: 008
 slug: dui-por-anio
 titulo: Una ficha de adulto vigente por DUI y por año
-estado: aprobada
+estado: cerrada
 prioridad: alta
 creada: 2026-12-21
 aprobada: 2026-12-21
@@ -111,9 +111,9 @@ tiene ficha vigente ese año → se rechaza.
       con el cliente de servicio para E4–E6).
 - [x] **A2** La suite E2E completa pasa (18/18); los datos de prueba usan DUIs
       distintos por caso.
-- [ ] **A3** La migración está aplicada en local y en producción, con huellas iguales.
-- [ ] **A4** `get_advisors` sin avisos nuevos por las funciones añadidas.
-- [ ] **A5** El comentario `[PENDIENTE-1]` del baseline remite a esta spec;
+- [x] **A3** La migración está aplicada en local y en producción, con huellas iguales.
+- [x] **A4** `get_advisors` sin avisos nuevos por las funciones añadidas.
+- [x] **A5** El comentario `[PENDIENTE-1]` del baseline remite a esta spec;
       `AGENTS.md`, inventario y `RETOMAR.md` actualizados (C10).
 
 ## 9. Hallazgo (fuera de alcance)
@@ -123,3 +123,6 @@ PUT) usan la columna `inscription_id`, que no existe, y no envían
 `record_type` (NOT NULL): fallan en silencio. El cambio de estado sí queda
 auditado por el trigger `inscriptions_audit`, pero **la edición de una ficha
 por un admin (PUT) no se audita** (C6). Propuesta: spec aparte.
+
+**Cierre 2026-12-21:** migración aplicada en producción (`20261221215134`),
+8 huellas md5 iguales a local, `get_advisors` sin avisos nuevos. Merge a `main`.
