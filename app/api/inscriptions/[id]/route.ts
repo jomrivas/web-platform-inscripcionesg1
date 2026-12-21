@@ -5,6 +5,11 @@ import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { adultoSchema, beneficiarioSchema } from '@/lib/validators';
+import {
+  MENSAJE_REACTIVAR_DUPLICADO,
+  esDuiDuplicadoPorAnio,
+  mensajeDuiDuplicado,
+} from '@/lib/duiPorAnio';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -74,6 +79,10 @@ export async function PATCH(
     .select()
     .single();
 
+  // Spec 008, R5: reactivar una ficha rechazada cuyo DUI ya tiene otra vigente
+  if (esDuiDuplicadoPorAnio(error)) {
+    return NextResponse.json({ error: MENSAJE_REACTIVAR_DUPLICADO }, { status: 409 });
+  }
   if (error) {
     return NextResponse.json(
       { error: 'Error al actualizar: ' + error.message },
@@ -177,7 +186,7 @@ export async function PUT(
 
   const { data: inscription, error: inscError } = await adminDb
     .from('inscriptions')
-    .select('id, type')
+    .select('id, type, inscription_year')
     .eq('id', id)
     .single();
   if (inscError || !inscription) {
@@ -216,6 +225,14 @@ export async function PUT(
       'inscription_id',
       (inscription as { id: string }).id
     );
+  // Spec 008, E6: el DUI editado ya tiene otra ficha vigente ese año
+  if (type === 'adulto' && esDuiDuplicadoPorAnio(updError)) {
+    const mensaje = mensajeDuiDuplicado(
+      (parsed.data as { dui: string }).dui,
+      (inscription as { inscription_year: number }).inscription_year
+    );
+    return NextResponse.json({ error: mensaje, details: { dui: [mensaje] } }, { status: 409 });
+  }
   if (updError) {
     return NextResponse.json(
       { error: 'Error al actualizar: ' + updError.message },

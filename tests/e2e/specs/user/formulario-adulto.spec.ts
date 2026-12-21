@@ -7,11 +7,15 @@
 // el test se marca como skipped (se autocancela) en lugar de fallar.
 
 import { test, expect } from '../../fixtures';
-import { adultoData } from '../../utils/testData';
+import { adultoData as adultoBase, duiUnico } from '../../utils/testData';
 import { adultConstraintsAllowExtended } from '../../utils/supabaseAdmin';
+
+// Spec 008: un DUI solo puede tener una ficha vigente por año; cada test usa uno nuevo.
+let adultoData = adultoBase;
 
 test.describe('Formulario de Adulto Voluntario', () => {
   test.beforeEach(async ({ formularioAdultoPage }) => {
+    adultoData = { ...adultoBase, dui: duiUnico() };
     await formularioAdultoPage.goto();
   });
 
@@ -80,7 +84,7 @@ test.describe('Formulario de Adulto Voluntario', () => {
 
     await dashboardPage.expectSubmissionSuccess();
     await expect(
-      page.getByRole('cell', { name: 'Adulto Voluntario', exact: true })
+      page.getByRole('cell', { name: 'Adulto Voluntario', exact: true }).first()
     ).toBeVisible();
   });
 
@@ -107,7 +111,7 @@ test.describe('Formulario de Adulto Voluntario', () => {
 
     await dashboardPage.expectSubmissionSuccess();
     await expect(
-      page.getByRole('cell', { name: 'Adulto Voluntario', exact: true })
+      page.getByRole('cell', { name: 'Adulto Voluntario', exact: true }).first()
     ).toBeVisible();
   });
 });

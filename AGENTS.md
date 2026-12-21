@@ -274,6 +274,7 @@ lib/
 ├── authErrors.ts                         Mensajes de Supabase Auth en español
 ├── recuperacion.ts                       Constantes de la spec 006 (cookie, mínimo 8, textos)
 ├── confirmacion.ts                       Constantes de la spec 007 (textos, espera de reenvío)
+├── duiPorAnio.ts                         Spec 008: detecta el choque de DUI y arma el mensaje 409
 ├── useHidratado.ts                       Deshabilita envíos hasta hidratar
 └── ramas.ts                              Etiquetas visibles de rama (R5)
 
@@ -348,6 +349,8 @@ autor para proyectos de automatización).
   lee el correo en Mailpit local (`tests/e2e/utils/mailpit.ts`).
 - Confirmación de cuenta (spec 007): `specs/user/confirmar-cuenta.spec.ts`
   (local con `enable_confirmations = true`).
+- Una ficha de adulto vigente por DUI y año (spec 008): `specs/user/dui-por-anio.spec.ts`
+  (API + base, incluye envíos simultáneos).
 - Pendiente de cobertura: acciones de aceptar/rechazar inscripción (no
   implementadas aún en la UI), exportación Excel/PDF, edición de
   inscripciones en estado `draft`.

@@ -189,3 +189,13 @@ Candidato a la limpieza de la spec 004.
   confirmación apagada hasta F5).
 - `/api/inscriptions`: el nombre se escapa en el HTML del aviso (E7).
 - E2E: `confirmar-cuenta.spec.ts` (2 casos, verde). Suite: 17/18 (`[PENDIENTE-1]`).
+
+## Actualización 2026-12-21 — spec 008 (DUI por año)
+
+- Migración `20261221220000_dui_por_anio.sql`: se elimina `adult_forms_dui_key`
+  (UNIQUE global, `[PENDIENTE-1]`); triggers `adult_forms_dui_por_anio` e
+  `inscriptions_dui_por_anio` con `pg_advisory_xact_lock`; 23505 + HINT `dui_por_anio`.
+- API: 409 en español en POST `/api/inscriptions`, PATCH (reactivar) y PUT (editar DUI).
+- E2E: `dui-por-anio.spec.ts` (4 casos); `formulario-adulto.spec.ts` usa
+  `duiUnico()`. **Suite 22/22.**
+- Hallazgo: los inserts de auditoría de PATCH/PUT fallan en silencio (ver spec 008 §9).

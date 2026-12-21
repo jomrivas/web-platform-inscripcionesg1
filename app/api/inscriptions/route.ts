@@ -5,6 +5,7 @@ import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { adultoSchema, beneficiarioSchema } from '@/lib/validators';
+import { esDuiDuplicadoPorAnio, mensajeDuiDuplicado } from '@/lib/duiPorAnio';
 
 /** Escapa texto para insertarlo en el HTML del correo (spec 007, E7). */
 function escaparHtml(texto: string): string {
@@ -119,6 +120,17 @@ export async function POST(request: NextRequest) {
     if (formError) {
       // Rollback: eliminar inscripción huérfana
       await supabase.from('inscriptions').delete().eq('id', inscriptionId);
+
+      // Spec 008, R4: DUI con otra ficha vigente ese año → 409 en español
+      if (type === 'adulto' && esDuiDuplicadoPorAnio(formError)) {
+        const dui = (parsed.data as { dui: string }).dui;
+        const mensaje = mensajeDuiDuplicado(dui, inscriptionYear);
+        return NextResponse.json(
+          { error: mensaje, details: { dui: [mensaje] } },
+          { status: 409 }
+        );
+      }
+
       console.error(
         `Error al guardar formulario ${type} (${table}):`,
         formError
