@@ -19,13 +19,14 @@ Este archivo se actualiza al dejar el proyecto, no al empezar.
   0 fichas, 0 auditoría. Respaldo previo `respaldos/prod-2026-12-21.json`.
 - Pendientes antes de abrir a familias:
   - ~~`[PENDIENTE-1]` UNIQUE(dui) global~~ → resuelto por la **spec 008** (2026-12-21).
-  - Auditoría: los inserts de PATCH/PUT en `/api/inscriptions/[id]` fallan en silencio
-    (la edición de fichas por admin no se audita, C6). Spec nueva.
-  - Vercel: borrar 13 variables sobrantes (`POSTGRES_*`, `SUPABASE_JWT_SECRET`…).
-  - Revocar la API key vieja de Resend si era de otra cuenta.
+  - ~~Auditoría de ediciones de admin~~ → **spec 009** (también cierra permisos de
+    escritura de familias y de `audit_log`).
+  - ~~Vercel: 13 variables sobrantes~~ (integración de Supabase desinstalada, 2026-12-21).
+  - ~~API key vieja de Resend~~ (revocada, 2026-12-21).
   - Protección de contraseñas filtradas (aviso del linter de Supabase).
   - Resend gratis: 100 correos/día; revisar volumen antes de marzo.
-  - Subdominio `inscripciones.` → Vercel (spec aparte; cambia la Site URL).
+  - Subdominio `inscripciones.` → Vercel (spec 010). Ojo: el DNS del dominio está
+    en NameSilo (Gestión de DNS en BanaHosting), no en el cPanel.
 
 ## 2026-12-19 — Spec 007 (correo propio), F2 lista en local
 

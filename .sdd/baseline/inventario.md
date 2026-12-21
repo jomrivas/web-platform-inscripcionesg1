@@ -199,3 +199,16 @@ Candidato a la limpieza de la spec 004.
 - E2E: `dui-por-anio.spec.ts` (4 casos); `formulario-adulto.spec.ts` usa
   `duiUnico()`. **Suite 22/22.**
 - Hallazgo: los inserts de auditoría de PATCH/PUT fallan en silencio (ver spec 008 §9).
+
+## Actualización 2026-12-21 — spec 009 (auditoría y permisos)
+
+- Migración `20261221223007_auditoria_y_permisos.sql`: se eliminan las políticas
+  de escritura de familias (inscripciones y fichas) y `system_create_audit_log`;
+  nuevas `admins_update_{adult,beneficiary}_forms`; privilegios de escritura en
+  `audit_log` revocados a `anon`/`authenticated`; trigger `audit_form_changes`
+  (solo campos cambiados, `record_id` = inscripción).
+- API PATCH/PUT `/api/inscriptions/[id]` con la sesión del admin; se quitaron
+  los `insert` manuales rotos de auditoría.
+- Revisión admin: sección **Historial** (`lib/historial.ts`,
+  `src/components/HistorialInscripcion.tsx`).
+- E2E: `specs/admin/auditoria-permisos.spec.ts` (3 casos). **Suite 25/25.**

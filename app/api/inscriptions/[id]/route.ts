@@ -15,6 +15,15 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
+/** Cliente con la sesión del admin (spec 009): RLS decide y los triggers de
+ *  auditoría registran auth.uid() como autor del cambio. */
+function clienteDelAdmin(token: string) {
+  return createClient(supabaseUrl, anonKey, {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
 async function requireAdmin(request: NextRequest) {
   const authHeader = request.headers.get('Authorization');
   const cookieToken =
@@ -37,15 +46,15 @@ async function requireAdmin(request: NextRequest) {
     .eq('user_id', user.id)
     .single();
   if (!roleData || roleData.role !== 'admin') return null;
-  return user;
+  return { user, token };
 }
 
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const adminUser = await requireAdmin(request);
-  if (!adminUser) {
+  const admin = await requireAdmin(request);
+  if (!admin) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
@@ -68,8 +77,8 @@ export async function PATCH(
     );
   }
 
-  const adminDb = createClient(supabaseUrl, serviceKey);
-  const { data, error } = await adminDb
+  // Con la sesión del admin: el trigger inscriptions_audit registra quién (spec 009, E1)
+  const { data, error } = await clienteDelAdmin(admin.token)
     .from('inscriptions')
     .update({
       status,
@@ -89,15 +98,6 @@ export async function PATCH(
       { status: 500 }
     );
   }
-
-  await adminDb.from('audit_log').insert([
-    {
-      inscription_id: id,
-      admin_id: adminUser.id,
-      action: `status -> ${status}`,
-      new_values: { status, rejection_reason: data.rejection_reason },
-    },
-  ]);
 
   return NextResponse.json({ success: true, inscription: data });
 }
@@ -176,8 +176,8 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const adminUser = await requireAdmin(request);
-  if (!adminUser) {
+  const admin = await requireAdmin(request);
+  if (!admin) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
@@ -218,13 +218,12 @@ export async function PUT(
   }
 
   const table = type === 'adulto' ? 'adult_forms' : 'beneficiary_forms';
-  const { error: updError } = await adminDb
+  // Con la sesión del admin: el trigger de la ficha audita los campos cambiados (spec 009, E2)
+  const { data: actualizadas, error: updError } = await clienteDelAdmin(admin.token)
     .from(table)
     .update(parsed.data)
-    .eq(
-      'inscription_id',
-      (inscription as { id: string }).id
-    );
+    .eq('inscription_id', (inscription as { id: string }).id)
+    .select('inscription_id');
   // Spec 008, E6: el DUI editado ya tiene otra ficha vigente ese año
   if (type === 'adulto' && esDuiDuplicadoPorAnio(updError)) {
     const mensaje = mensajeDuiDuplicado(
@@ -240,14 +239,9 @@ export async function PUT(
     );
   }
 
-  await adminDb.from('audit_log').insert([
-    {
-      inscription_id: (inscription as { id: string }).id,
-      admin_id: adminUser.id,
-      action: 'edit',
-      new_values: parsed.data,
-    },
-  ]);
+  if (!actualizadas?.length) {
+    return NextResponse.json({ error: 'No se pudo guardar la ficha' }, { status: 403 });
+  }
 
   return NextResponse.json({ success: true });
 }

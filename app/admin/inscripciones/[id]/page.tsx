@@ -4,6 +4,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase-server';
 import EditorInscripcion from '@/components/EditorInscripcion';
+import { leerHistorial } from '@/lib/historial';
 
 export default async function EditarInscripcionPage({
   params,
@@ -31,6 +32,8 @@ export default async function EditarInscripcionPage({
     .eq('inscription_id', id)
     .single();
 
+  const historial = await leerHistorial(supabase, id);
+
   return (
     <EditorInscripcion
       inscription={
@@ -45,6 +48,7 @@ export default async function EditarInscripcionPage({
         }
       }
       initialForm={(form as Record<string, unknown>) ?? {}}
+      historial={historial}
     />
   );
 }
