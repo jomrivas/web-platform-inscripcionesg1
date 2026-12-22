@@ -25,8 +25,9 @@ Este archivo se actualiza al dejar el proyecto, no al empezar.
   - ~~API key vieja de Resend~~ (revocada, 2026-12-21).
   - Protección de contraseñas filtradas (aviso del linter de Supabase).
   - Resend gratis: 100 correos/día; revisar volumen antes de marzo.
-  - Subdominio `inscripciones.` → Vercel (spec 010). Ojo: el DNS del dominio está
-    en NameSilo (Gestión de DNS en BanaHosting), no en el cPanel.
+  - ~~Subdominio `inscripciones.`~~ → **spec 010**: la plataforma vive en
+    `https://inscripciones.gruposcout1losintrepidos.org`; `vercel.app` redirige (308).
+    El DNS está en NameSilo (Gestión de DNS en BanaHosting), no en el cPanel.
 
 ## 2026-12-19 — Spec 007 (correo propio), F2 lista en local
 
