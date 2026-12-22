@@ -3,8 +3,7 @@
 **Última actualización:** 2026-12-21
 **Rama de trabajo:** `mauricio_dev` — `main` solo con OK de Mauricio
 **Producción:** `https://inscripciones.gruposcout1losintrepidos.org` — specs 002, 005–010
-**Siguiente acción:** prueba con las fichas de los dirigentes (verifica también
-010-A6: registro + confirmación en la dirección nueva). Ninguna spec en curso.
+**Siguiente acción:** prueba con las fichas de los dirigentes. Ninguna spec en curso.
 
 Este archivo se actualiza al dejar el proyecto, no al empezar.
 
@@ -25,6 +24,9 @@ Este archivo se actualiza al dejar el proyecto, no al empezar.
   - ~~API key vieja de Resend~~ (revocada, 2026-12-21).
   - Protección de contraseñas filtradas (aviso del linter de Supabase).
   - Resend gratis: 100 correos/día; revisar volumen antes de marzo.
+  - Outlook muestra «Unable to verify this link» (dominio nuevo, sin reputación).
+    Vigilar si algún revisor de enlaces consume el token antes que la familia;
+    si pasa, `/auth/confirm` con botón de confirmación (spec nueva).
   - ~~Subdominio `inscripciones.`~~ → **spec 010**: la plataforma vive en
     `https://inscripciones.gruposcout1losintrepidos.org`; `vercel.app` redirige (308).
     El DNS está en NameSilo (Gestión de DNS en BanaHosting), no en el cPanel.

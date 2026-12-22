@@ -103,9 +103,8 @@ los 2 admins.
 - [x] **A4** E3: un correo de recuperación real enlaza a la dirección nueva.
 - [x] **A5** E4: un enlace con `token_hash` en `vercel.app` termina en
       `/restablecer` en la dirección nueva.
-- [ ] **A6** Registro y confirmación de cuenta funcionan de punta a punta en la
-      dirección nueva. *(Pendiente: se verifica con el primer registro de la
-      prueba con dirigentes; usa el mismo `{{ .SiteURL }}` que A4.)*
+- [x] **A6** Registro y confirmación de cuenta funcionan de punta a punta en la
+      dirección nueva. *(2026-12-21 21:13, desde Outlook Android.)*
 - [x] **A7** `AGENTS.md`, `RETOMAR.md` e inventario actualizados (C10).
 
 ## Cierre (2026-12-21)
@@ -115,4 +114,13 @@ los 2 admins.
   llega intacto a la dirección nueva.
 - Mauricio: entró por la dirección nueva y probó la recuperación de contraseña
   de punta a punta (A4, A5).
-- A6 queda para la prueba con dirigentes.
+- A6 verificado el mismo día (registro real, enlace abierto desde Outlook Android).
+
+### Observación: aviso de Outlook
+
+Outlook (app Android) mostró «Unable to verify this link» antes de abrir el
+enlace de confirmación: el dominio es nuevo y aún no tiene reputación. Con
+*Skip verification* la confirmación funcionó. No es un error de la plataforma.
+Riesgo relacionado, **no observado**: revisores de enlaces que abren el enlace
+antes que la persona consumirían el token. Mitigación posible (spec futura):
+`/auth/confirm` con botón «Confirmar» que verifica al pulsarlo.
