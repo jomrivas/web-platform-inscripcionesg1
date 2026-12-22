@@ -2,9 +2,9 @@
 
 **Última actualización:** 2026-12-21
 **Rama de trabajo:** `mauricio_dev` — `main` solo con OK de Mauricio
-**Producción:** specs 002, 005, 006, 007 y 008 (ver `git log main`)
-**Siguiente acción:** pendientes antes de abrir a familias (abajo). Ninguna spec
-en curso.
+**Producción:** `https://inscripciones.gruposcout1losintrepidos.org` — specs 002, 005–010
+**Siguiente acción:** prueba con las fichas de los dirigentes (verifica también
+010-A6: registro + confirmación en la dirección nueva). Ninguna spec en curso.
 
 Este archivo se actualiza al dejar el proyecto, no al empezar.
 

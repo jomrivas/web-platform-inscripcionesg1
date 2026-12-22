@@ -2,7 +2,7 @@
 id: 010
 slug: subdominio-inscripciones
 titulo: La plataforma en inscripciones.gruposcout1losintrepidos.org
-estado: aprobada
+estado: cerrada
 prioridad: media
 creada: 2026-12-21
 aprobada: 2026-12-21
@@ -99,10 +99,20 @@ los 2 admins.
 - [x] **A1** El dominio figura *Valid Configuration* en Vercel y el certificado
       HTTPS está emitido.
 - [x] **A2** El CNAME resuelve en los DNS públicos (8.8.8.8 y 1.1.1.1).
-- [ ] **A3** E1 y E2 verificados en producción (incluye ruta y parámetros).
-- [ ] **A4** E3: un correo de recuperación real enlaza a la dirección nueva.
-- [ ] **A5** E4: un enlace con `token_hash` en `vercel.app` termina en
+- [x] **A3** E1 y E2 verificados en producción (incluye ruta y parámetros).
+- [x] **A4** E3: un correo de recuperación real enlaza a la dirección nueva.
+- [x] **A5** E4: un enlace con `token_hash` en `vercel.app` termina en
       `/restablecer` en la dirección nueva.
 - [ ] **A6** Registro y confirmación de cuenta funcionan de punta a punta en la
-      dirección nueva.
-- [ ] **A7** `AGENTS.md`, `RETOMAR.md` e inventario actualizados (C10).
+      dirección nueva. *(Pendiente: se verifica con el primer registro de la
+      prueba con dirigentes; usa el mismo `{{ .SiteURL }}` que A4.)*
+- [x] **A7** `AGENTS.md`, `RETOMAR.md` e inventario actualizados (C10).
+
+## Cierre (2026-12-21)
+
+- Merge a `main` `dc2d994`. Verificado con curl: `vercel.app/login?x=1` → 308 a
+  la dirección nueva con ruta y parámetros; un `/auth/confirm?token_hash=…` viejo
+  llega intacto a la dirección nueva.
+- Mauricio: entró por la dirección nueva y probó la recuperación de contraseña
+  de punta a punta (A4, A5).
+- A6 queda para la prueba con dirigentes.
