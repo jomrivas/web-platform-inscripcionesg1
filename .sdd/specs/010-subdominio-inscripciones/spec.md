@@ -70,6 +70,11 @@ automáticamente a la dirección nueva, sin romperse.
 **F1 hecha (2026-12-21):** dominio agregado al proyecto (verificado, sin reto TXT).
 CNAME recomendado por Vercel: `inscripciones` → `0daf3f178233f665.vercel-dns-017.com`.
 
+**F2–F4 hechas (2026-12-21):** CNAME publicado en NameSilo (tardó ~3 min tras
+guardar); Vercel `misconfigured: false` (reto `http-01`); HTTPS 200 con
+certificado válido; Supabase *Site URL* = dirección nueva y *Redirect URLs* con
+ambas. `NEXT_PUBLIC_APP_URL` actualizada en Vercel.
+
 ## 6. Comportamiento esperado
 
 **E1 — Entrar.** `https://inscripciones.gruposcout1losintrepidos.org` abre la
@@ -91,9 +96,9 @@ los 2 admins.
 
 ## 7. Criterios de aceptación
 
-- [ ] **A1** El dominio figura *Valid Configuration* en Vercel y el certificado
+- [x] **A1** El dominio figura *Valid Configuration* en Vercel y el certificado
       HTTPS está emitido.
-- [ ] **A2** El CNAME resuelve en los DNS públicos (8.8.8.8 y 1.1.1.1).
+- [x] **A2** El CNAME resuelve en los DNS públicos (8.8.8.8 y 1.1.1.1).
 - [ ] **A3** E1 y E2 verificados en producción (incluye ruta y parámetros).
 - [ ] **A4** E3: un correo de recuperación real enlaza a la dirección nueva.
 - [ ] **A5** E4: un enlace con `token_hash` en `vercel.app` termina en

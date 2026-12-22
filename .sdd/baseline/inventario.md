@@ -212,3 +212,11 @@ Candidato a la limpieza de la spec 004.
 - Revisión admin: sección **Historial** (`lib/historial.ts`,
   `src/components/HistorialInscripcion.tsx`).
 - E2E: `specs/admin/auditoria-permisos.spec.ts` (3 casos). **Suite 25/25.**
+
+## Actualización 2026-12-21 — spec 010 (subdominio)
+
+- Dominio `inscripciones.gruposcout1losintrepidos.org` en el proyecto de Vercel
+  (CNAME → `0daf3f178233f665.vercel-dns-017.com` en NameSilo).
+- `vercel.json`: redirección 308 desde los alias `vercel.app` de producción.
+- Supabase Auth: *Site URL* nueva; *Redirect URLs* con la nueva y la de `vercel.app`.
+- `NEXT_PUBLIC_APP_URL` = dirección nueva (no la usa el código).

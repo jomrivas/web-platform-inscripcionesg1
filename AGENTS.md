@@ -47,6 +47,7 @@ equipo administrativo gestiona, filtra y exporta los registros.
 ```
 ┌─────────────────────────────────────────┐
 │          VERCEL (Hosting)               │
+│  inscripciones.gruposcout1losintrepidos.org │
 │  Next.js 14+ App Router                 │
 │  ├─ (auth): /login, /signup, /recuperar,│
 │  │   /auth/confirm, /restablecer        │
@@ -286,6 +287,7 @@ lib/
 
 public/brand/                             Logo, isotipo y stickers (SVG y PNG)
 proxy.ts                                  Protección de rutas + refresco de sesión
+vercel.json                               308 de *.vercel.app de producción → inscripciones.gruposcout1losintrepidos.org (spec 010)
 supabase/templates/recuperar.html         Correo de recuperación (local y dashboard)
 supabase/templates/confirmar.html         Correo de confirmación de cuenta (spec 007)
 ```

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "web-platform-inscripcionesg1(-jomrivas-projects|-git-main-jomrivas-projects)?\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://inscripciones.gruposcout1losintrepidos.org/:path*",
+      "permanent": true
+    }
+  ]
+}
